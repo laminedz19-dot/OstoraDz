@@ -1,0 +1,16 @@
+{
+  "name": "ostoradz-project-checks",
+  "private": true,
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "check:functions": "node --check functions/index.js",
+    "test:firestore": "firebase emulators:exec --project demo-no-project --only firestore \"node --test firestore.test.js\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.4.0",
+    "firebase-tools": "15.38.1"
+  }
+}

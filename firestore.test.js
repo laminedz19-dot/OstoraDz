@@ -97,10 +97,11 @@ beforeEach(async () => {
     await testEnv.clearFirestore();
   // Admins now live ONLY in the server-side registry (admins/{uid}), never in a hardcoded e-mail.
   await testEnv.withSecurityRulesDisabled(async (ctx) => {
-    await ctx.firestore().collection("admins").doc(ADMIN_UID).set({ createdAt: new Date() });
+    const adminDb = ctx.firestore();
+    await adminDb.collection("admins").doc(ADMIN_UID).set({ createdAt: new Date() });
     // Server-issued trial grants (normally written by the claimTrial Cloud Function).
     for (const uid of [ALICE_UID, BOB_UID]) {
-      await ctx.firestore().collection("trial_grants").doc(uid).set({ at: new Date() });
+      await adminDb.collection("trial_grants").doc(uid).set({ at: new Date() });
     }
   });
   }
